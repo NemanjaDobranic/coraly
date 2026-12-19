@@ -1,109 +1,91 @@
-# Coraly Management App
+# Coraly
 
-Coraly Management App is a workspace and process management application designed to streamline work processes and enhance collaboration. The application features a user-friendly interface with a focus on frontend technologies like React and Material UI. The backend is powered by JSON Server to efficiently manage data.
+A workspace and process management app built with **React, TypeScript and Material UI**. Teams create a workspace, define processes inside it and assign members to each process.
 
-### Table of Contents
+The backend is simulated with JSON Server.
 
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Screenshots](#screenshots)
-- [Contributing](#contributing)
-- [License](#license)
+## Features
 
-### Features
+### Authentication
 
-1. **User Authentication:**
+Login, sign up that also creates a workspace, and password reset.
 
-- Login: Users can securely log in to their accounts.
-- Sign Up: New users can create accounts and workspace with a simple registration process.
-- Reset Password: Users can reset their passwords if forgotten.
+![Login page](./coraly/public/screenshots/login.png)
 
-2. **Workspace and Process Management:**
+![Sign up page](./coraly/public/screenshots/signup.png)
 
-- Workspaces: Users can create and manage different workspaces.
-- Processes: Each workspace can have multiple processes.
-- User Assignment: Processes can be assigned to specific users for efficient task management.
+![Reset password page](./coraly/public/screenshots/reset_password.png)
 
-3. **Frontend Technology:**
+### Processes
 
-- Built with React: The frontend is developed using the React library for a dynamic and responsive user interface.
-- Material UI: The application utilizes Material UI components for a sleek and consistent design.
+Each workspace holds a list of processes. A process is created from a dialog with a name and a color.
 
-4. **Backend Data Management:**
+![Processes page](./coraly/public/screenshots/processes.png)
 
-- JSON Server: The backend is implemented using JSON Server to handle data storage and retrieval.
+![Create process dialog](./coraly/public/screenshots/create_process.png)
 
-### Installation
+### Members
 
-To install Coraly Management App, follow these steps:
+Members of a process are shown in a data grid. They can be added and edited from a dialog or a sidebar form.
 
-1. Clone the repository to your local machine:
+![Process members page](./coraly/public/screenshots/process_members.png)
+
+![Member form dialog](./coraly/public/screenshots/member_form_dialog.png)
+
+![Member form sidebar](./coraly/public/screenshots/member_form_sidebar.png)
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Frontend | React 18, TypeScript, React Router 6 |
+| UI | Material UI 5, MUI X Data Grid, Emotion |
+| State | Redux |
+| Tests | Jest, React Testing Library |
+| Mock backend | JSON Server with `json-server-auth` |
+
+## Project structure
+
+```
+coraly/src/
+├── pages/        Login, Signup, reset-password, board, NotFound
+├── components/   shared UI components
+├── layouts/      page layouts
+├── redux/        store, actions and reducers
+├── hooks/        custom hooks
+├── config/       app configuration
+├── server/       JSON Server database and config
+└── __tests__/    unit tests
+```
+
+## Getting started
 
 ```bash
-https://github.com/NemanjaDobranic/coraly.git
-```
-
-2. Change into the project directory:
-
-bash
-
-```
-cd coraly
-```
-
-3. Install dependencies using npm with the **--force** flag:
-
-```bash
+git clone https://github.com/NemanjaDobranic/coraly.git
+cd coraly/coraly
 npm install --force
 ```
 
-### Usage
+`--force` is needed because some dependencies declare older peer versions.
 
-1. Start the frontend on **`localhost:3000`**:
-
-```bash
-npm start
-```
-
-2. Run the JSON Server:
+Start the mock server:
 
 ```bash
 npm run server
 ```
 
-3. Access the application by opening your web browser and navigating to **`http://localhost:3000`**.
+In a second terminal, start the app on `http://localhost:3000`:
 
-### Screenshots
+```bash
+npm start
+```
 
-![_Login Page_](./coraly/public/screenshots/login.png)
-_Caption: Login Page_
+Run the tests:
 
-![_Sign Up Page_](./coraly/public/screenshots/signup.png)
-_Caption: Sign Up Page_
+```bash
+npm test
+```
 
-![_Reset Password Page_](./coraly/public/screenshots/reset_password.png)
-_Caption: Reset Password Page_
-
-![_Processes Page_](./coraly/public/screenshots/processes.png)
-_Caption: Processes Page_
-
-![_Create Process Dialog_](./coraly/public/screenshots/create_process.png)
-_Caption: Create Process Dialog_
-
-![_Process Members Page_](./coraly/public/screenshots/process_members.png)
-_Caption: Process Members Page_
-
-![_Member Form Dialog_](./coraly/public/screenshots/member_form_dialog.png)
-_Caption: Member Form Dialog_
-
-![_Member Form Sidebar_](./coraly/public/screenshots/member_form_sidebar.png)
-_Caption: Member Form Sidebar_
-
-### Contributing
-
-Contributions are welcome! Please fork the repository and create a pull request.
-
-### License
+## License
 
 This project is licensed under the [MIT License](https://opensource.org/license/mit/).
